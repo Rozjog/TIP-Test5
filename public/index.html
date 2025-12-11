@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ Каталог товаров</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛍️ Управление каталогом товаров</h1>
+            <p>API для управления товарами с простым интерфейсом</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="form-section">
+                <h2>Добавить новый товар</h2>
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="name">Название товара *</label>
+                        <input type="text" id="name" required placeholder="Например: iPhone 15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Категория</label>
+                        <select id="category">
+                            <option value="Электроника">Электроника</option>
+                            <option value="Одежда">Одежда</option>
+                            <option value="Бытовая техника">Бытовая техника</option>
+                            <option value="Книги">Книги</option>
+                            <option value="Разное">Разное</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">Цена *</label>
+                            <input type="number" id="price" required placeholder="0" min="0" step="0.01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="inStock">Наличие</label>
+                            <select id="inStock">
+                                <option value="true">В наличии</option>
+                                <option value="false">Нет в наличии</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Описание</label>
+                        <textarea id="description" rows="3" placeholder="Описание товара..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        Добавить товар
+                    </button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <div class="list-header">
+                    <h2>Список товаров</h2>
+                </div>
+                
+                <div class="filter">
+                    <input type="text" id="search" placeholder="Поиск по названию..." onkeyup="filterProducts()">
+                    <select id="categoryFilter" onchange="filterProducts()">
+                        <option value="">Все категории</option>
+                        <option value="Электроника">Электроника</option>
+                        <option value="Одежда">Одежда</option>
+                        <option value="Бытовая техника">Бытовая техника</option>
+                    </select>
+                </div>
+                
+                <div class="stats">
+                    <span id="totalCount">Всего: 0 товаров</span>
+                    <span id="inStockCount">В наличии: 0</span>
+                </div>
+                
+                <div class="products-container" id="productsContainer">
+                    <div class="loading">
+                        Загрузка товаров...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="editModal">
+            <div class="modal-content">
+                <h2>Редактировать товар</h2>
+                <form id="editProductForm">
+                    <input type="hidden" id="editId">
+                    
+                    <div class="form-group">
+                        <label for="editName">Название товара *</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editCategory">Категория</label>
+                        <select id="editCategory">
+                            <option value="Электроника">Электроника</option>
+                            <option value="Одежда">Одежда</option>
+                            <option value="Бытовая техника">Бытовая техника</option>
+                            <option value="Книги">Книги</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editPrice">Цена *</label>
+                            <input type="number" id="editPrice" required min="0" step="0.01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editInStock">Наличие</label>
+                            <select id="editInStock">
+                                <option value="true">В наличии</option>
+                                <option value="false">Нет в наличии</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDescription">Описание</label>
+                        <textarea id="editDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            Сохранить
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                            Отмена
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="api-info">
+                <h3> API Эндпоинты</h3>
+                <div class="endpoints">
+                    <code>GET /api/products</code> - Получить все товары
+                    <code>GET /api/products/:id</code> - Получить товар по ID
+                    <code>POST /api/products</code> - Создать товар
+                    <code>PUT /api/products/:id</code> - Обновить товар
+                    <code>DELETE /api/products/:id</code> - Удалить товар
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

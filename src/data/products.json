@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Ноутбук игровой",
+    "category": "Электроника",
+    "price": 1200,
+    "description": "Мощный ноутбук для игр и работы",
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Кофеварка",
+    "category": "Бытовая техника",
+    "price": 80,
+    "description": "Автоматическая кофеварка на 6 чашек[eq",
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Футболка",
+    "category": "Одежда",
+    "price": 25,
+    "description": "Хлопковая футболка, черная",
+    "inStock": true
+  },
+  {
+    "id": 4,
+    "name": "Герасимов Лев Михайлович",
+    "category": "Разное",
+    "price": 100,
+    "description": "Не Лев, а тигр",
+    "inStock": true
+  }
+]
